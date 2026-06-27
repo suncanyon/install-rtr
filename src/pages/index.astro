@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const LATEST_VERSION = 'v0.1.0-alpha.1';
+const LATEST_VERSION = 'v0.1.0';
 const REPO = 'suncanyon/rtr';
 
 const installCmd = `curl -fsSL https://install-rtr.ext.suncanyontech.com/install.sh | sh`;
-const alphaCmd = `RTR_VERSION=${LATEST_VERSION} curl -fsSL https://install-rtr.ext.suncanyontech.com/install.sh | sh`;
+const alphaCmd = `RTR_VERSION=v0.1.0-alpha.1 curl -fsSL https://install-rtr.ext.suncanyontech.com/install.sh | sh`;
 const brewCmd = `brew install suncanyon/rtr/rtr`;
 ---
 
@@ -18,10 +18,10 @@ const brewCmd = `brew install suncanyon/rtr/rtr`;
       <p class="mt-2 text-zinc-400 text-sm">Universal CLI for the RTR API gateway</p>
     </div>
 
-    <!-- Alpha badge -->
+    <!-- Version badge -->
     <div class="mb-8">
-      <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-400">
-        Alpha — {LATEST_VERSION}
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-medium text-zinc-400">
+        {LATEST_VERSION}
       </span>
     </div>
 
@@ -42,16 +42,19 @@ const brewCmd = `brew install suncanyon/rtr/rtr`;
 
       <!-- Homebrew -->
       <div class="mb-6">
-        <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Homebrew (stable releases only)</p>
-        <div class="group relative rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3 opacity-60">
-          <code class="font-mono text-sm text-zinc-400 break-all">{brewCmd}</code>
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-600">soon</span>
+        <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Homebrew</p>
+        <div class="group relative rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3">
+          <code class="font-mono text-sm text-zinc-100 break-all">{brewCmd}</code>
+          <button
+            onclick={`navigator.clipboard.writeText(${JSON.stringify(brewCmd)}).then(()=>{this.textContent='Copied';setTimeout(()=>{this.textContent='Copy'},1500)})`}
+            class="absolute right-3 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+          >Copy</button>
         </div>
       </div>
 
       <!-- Alpha install -->
       <div class="mb-10">
-        <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Install specific alpha version</p>
+        <p class="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Install a specific version</p>
         <div class="group relative rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-3">
           <code class="font-mono text-sm text-zinc-100 break-all">{alphaCmd}</code>
           <button
