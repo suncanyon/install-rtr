@@ -7,7 +7,10 @@
 
 set -eu
 
-REPO="suncanyon/rtr"
+# Release binaries are published to the dedicated public releases repo by the
+# rtr CI pipeline (.github/workflows/release-rtr.yml in suncanyon/rtr uploads to
+# suncanyon/rtr-releases). The source repo (suncanyon/rtr) has no release assets.
+REPO="suncanyon/rtr-releases"
 INSTALL_DIR="/usr/local/bin"
 BINARY_NAME="rtr"
 TMPDIR="${TMPDIR:-/tmp}"
